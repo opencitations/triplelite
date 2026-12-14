@@ -1,3 +1,10 @@
+## [1.4.2](https://github.com/opencitations/triplelite/compare/v1.4.1...v1.4.2) (2026-12-14)
+
+
+### Performance Improvements
+
+* **remove:** look up the subject directly when the pattern names it [release] ([5861202](https://github.com/opencitations/triplelite/commit/586120260d99dd44f51fe496f81459cc382756fd))
+
 ## [1.4.1](https://github.com/opencitations/triplelite/compare/v1.4.0...v1.4.1) (2026-06-09)
 
 
