@@ -5,10 +5,10 @@
     "@semantic-release/release-notes-generator",
     "@semantic-release/changelog",
     ["@semantic-release/exec", {
-      "prepareCmd": "sed -i 's/^version = .*/version = \"${nextRelease.version}\"/' pyproject.toml && sed -i \"s/    version: '.*',/    version: '${nextRelease.version}',/\" meson.build"
+      "prepareCmd": "sed -i 's/^version = .*/version = \"${nextRelease.version}\"/' pyproject.toml && sed -i \"s/    version: '.*',/    version: '${nextRelease.version}',/\" meson.build && sed -i '/^name = \"triplelite\"$/{n;s/^version = .*/version = \"${nextRelease.version}\"/;}' uv.lock"
     }],
     ["@semantic-release/git", {
-      "assets": ["pyproject.toml", "meson.build", "CHANGELOG.md"],
+      "assets": ["pyproject.toml", "meson.build", "uv.lock", "CHANGELOG.md"],
       "message": "chore(release): ${nextRelease.version}"
     }],
     "@semantic-release/github"

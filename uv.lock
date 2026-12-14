@@ -718,7 +718,7 @@ wheels = [
 
 [[package]]
 name = "triplelite"
-version = "1.4.0"
+version = "1.4.2"
 source = { editable = "." }
 
 [package.optional-dependencies]
