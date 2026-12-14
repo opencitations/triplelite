@@ -71,7 +71,7 @@ class TestSPOPOSConsistency:
             preds.add(p)
         if not preds:
             return
-        half = frozenset(list(preds)[:len(preds) // 2 + 1])
+        half = frozenset(list(preds)[: len(preds) // 2 + 1])
         g_full = TripleLite(reverse_index_predicates=frozenset())
         g_sel = TripleLite(reverse_index_predicates=half)
         for t in triple_list:

@@ -89,11 +89,13 @@ class TestAddMany:
 
     def test_add_many_with_reverse_index(self):
         g = TripleLite(reverse_index_predicates=frozenset({PRED_1}))
-        g.add_many([
-            (URI_A, PRED_1, OBJ_URI),
-            (URI_B, PRED_1, OBJ_URI),
-            (URI_A, PRED_2, OBJ_LIT),
-        ])
+        g.add_many(
+            [
+                (URI_A, PRED_1, OBJ_URI),
+                (URI_B, PRED_1, OBJ_URI),
+                (URI_A, PRED_2, OBJ_LIT),
+            ]
+        )
         assert set(g.subjects(PRED_1, OBJ_URI)) == {URI_A, URI_B}
         assert len(g) == 3
 
@@ -118,6 +120,32 @@ class TestRemove:
         g.add((URI_A, PRED_2, OBJ_LIT))
         g.remove((URI_A, None, None))
         assert len(g) == 0
+
+    def test_remove_by_subject_wildcard_keeps_other_subjects(self):
+        g = TripleLite()
+        g.add((URI_A, PRED_1, OBJ_URI))
+        g.add((URI_A, PRED_2, OBJ_LIT))
+        g.add((URI_B, PRED_1, OBJ_URI))
+        g.add((URI_C, PRED_2, OBJ_LIT))
+        g.remove((URI_A, None, None))
+        assert set(g) == {(URI_B, PRED_1, OBJ_URI), (URI_C, PRED_2, OBJ_LIT)}
+
+    def test_remove_by_subject_and_object_wildcard(self):
+        g = TripleLite()
+        g.add((URI_A, PRED_1, OBJ_URI))
+        g.add((URI_A, PRED_2, OBJ_URI))
+        g.add((URI_A, PRED_2, OBJ_LIT))
+        g.add((URI_B, PRED_1, OBJ_URI))
+        g.remove((URI_A, None, OBJ_URI))
+        assert set(g) == {(URI_A, PRED_2, OBJ_LIT), (URI_B, PRED_1, OBJ_URI)}
+
+    def test_remove_by_subject_wildcard_for_interned_subject_without_triples(self):
+        g = TripleLite()
+        g.add((URI_A, PRED_1, OBJ_URI))
+        g.add((URI_B, PRED_1, OBJ_URI))
+        g.remove((URI_B, PRED_1, OBJ_URI))
+        g.remove((URI_B, None, None))
+        assert set(g) == {(URI_A, PRED_1, OBJ_URI)}
 
     def test_remove_by_predicate_wildcard(self):
         g = TripleLite()
@@ -497,8 +525,18 @@ class TestRdflibCompat:
         ds = g.to_rdflib()
         assert isinstance(ds, Dataset)
         assert len(ds) == 3
-        assert (URIRef(URI_A), URIRef(PRED_1), URIRef("http://example.org/obj"), URIRef("http://example.org/graph")) in ds
-        assert (URIRef(URI_A), URIRef(PRED_2), Literal("hello", datatype=XSD.string), URIRef("http://example.org/graph")) in ds
+        assert (
+            URIRef(URI_A),
+            URIRef(PRED_1),
+            URIRef("http://example.org/obj"),
+            URIRef("http://example.org/graph"),
+        ) in ds
+        assert (
+            URIRef(URI_A),
+            URIRef(PRED_2),
+            Literal("hello", datatype=XSD.string),
+            URIRef("http://example.org/graph"),
+        ) in ds
         assert (URIRef(URI_A), URIRef(PRED_3), Literal("ciao", lang="it"), URIRef("http://example.org/graph")) in ds
 
     def test_to_rdflib_no_identifier(self):

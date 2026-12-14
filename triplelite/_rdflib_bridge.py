@@ -33,14 +33,12 @@ def _to_rdflib_triple(obj: RDFTerm) -> URIRef | Literal:
 
 
 def _from_rdflib_graph(graph: Graph) -> TripleLite:
-    from triplelite._graph import TripleLite
+    # _graph imports this module at load time
+    from triplelite._graph import TripleLite  # noqa: PLC0415
 
     identifier = str(graph.identifier) if not isinstance(graph.identifier, BNode) else None
     tl = TripleLite(identifier=identifier)
-    tl.add_many(
-        (str(subject), str(predicate), rdflib_to_rdfterm(obj))
-        for subject, predicate, obj in graph
-    )
+    tl.add_many((str(subject), str(predicate), rdflib_to_rdfterm(obj)) for subject, predicate, obj in graph)
     return tl
 
 

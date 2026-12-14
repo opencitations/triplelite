@@ -45,6 +45,9 @@ build-backend = "mesonpy"
 [tool.pyright]
 reportMissingModuleSource = false
 
+[tool.ruff]
+line-length = 120
+
 [tool.ruff.lint]
 select = ["I", "TID", "PLC0415"]
 

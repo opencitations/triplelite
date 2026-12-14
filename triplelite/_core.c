@@ -903,9 +903,13 @@ static PyObject *TripleLite_remove(TripleLiteObject *self, PyObject *args)
 
     SPOIndex *spo = &self->spo;
     SubjSlot *subj_slots = (SubjSlot *)spo->slots;
-    for (size_t i = 0; i < spo->n_slots; i++) {
+    size_t n_subj_slots = spo->n_slots;
+    if (subject_id != NO_FILTER) {
+        subj_slots = spo_find(spo, subject_id);
+        n_subj_slots = subj_slots != NULL;
+    }
+    for (size_t i = 0; i < n_subj_slots; i++) {
         if (subj_slots[i].subj_id == SPO_EMPTY) continue;
-        if (subject_id != NO_FILTER && subj_slots[i].subj_id != subject_id) continue;
         PredSlot *pred_slots = (PredSlot *)subj_slots[i].predicates.slots;
         for (size_t j = 0; j < subj_slots[i].predicates.n_slots; j++) {
             if (pred_slots[j].pred_id == SPO_EMPTY) continue;
